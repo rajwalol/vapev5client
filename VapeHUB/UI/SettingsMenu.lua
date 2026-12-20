@@ -1,6 +1,7 @@
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
+local SessionInfo = require(script.Parent.Parent.Modules.SessionInfo)
 
 local SettingsMenu = {}
 
@@ -276,6 +277,30 @@ function SettingsMenu.mount()
 		Size = UDim2.fromOffset(8, 8),
 	}, statusCard)
 	addCorner(statusDot, 4)
+	local session = SessionInfo.getCurrent()
+	local sessionCard = create("Frame", {
+		BackgroundColor3 = COLORS.surface,
+		Size = UDim2.new(1, 0, 0, 76),
+	}, homeContent)
+	addCorner(sessionCard, 12)
+	addStroke(sessionCard, COLORS.border, 0.3)
+	local sessionTitle = makeLabel(
+		sessionCard,
+		session.displayName .. " (@" .. session.username .. ")",
+		14,
+		COLORS.text,
+		Enum.Font.GothamMedium
+	)
+	sessionTitle.Position = UDim2.fromOffset(17, 12)
+	sessionTitle.Size = UDim2.new(1, -34, 0, 22)
+	local sessionDescription = makeLabel(
+		sessionCard,
+		"User ID " .. session.userId .. "  ·  Place ID " .. session.placeId,
+		11,
+		COLORS.muted
+	)
+	sessionDescription.Position = UDim2.fromOffset(17, 39)
+	sessionDescription.Size = UDim2.new(1, -34, 0, 18)
 	makeSettingRow(homeContent, "Show welcome card", "Show or hide the status card on this page.", true, function(enabled)
 		statusCard.Visible = enabled
 	end)
